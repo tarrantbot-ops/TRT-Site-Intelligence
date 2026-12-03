@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b203b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; form-action 'self'; base-uri 'self';">
+  <title>Roof Surveys · Tarrant Roofing</title>
+  <link rel="icon" href="/app/site_intelligence/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/portal.css?v=20261202">
+  <script src="/portal.js?v=20261202" defer></script>
+</head>
+<body data-page="home">
+  <div class="portal-shell">
+    <aside class="sidebar" aria-label="Portal navigation">
+      <a class="wordmark" href="/" aria-label="Tarrant Roofing surveys home"><span class="roof-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 21 20 8l15 13M10 18v15h20V18M16 33V23h8v10"/></svg></span><span>TARRANT<small>ROOFING</small></span></a>
+      <p class="sidebar-label">SITE INTELLIGENCE</p>
+      <nav><a href="/" class="nav-link active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H3ZM9 20v-7h6v7"/></svg>Roof surveys</a><a class="nav-link" href="/app/site_intelligence/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15"/></svg>Field workspace</a></nav>
+      <div class="sidebar-note"><span class="small-roof" aria-hidden="true">↗</span><p>From the first walkthrough<br>to the final report.</p></div>
+      <div class="account"><span class="avatar" aria-hidden="true">TR</span><div><b id="accountName">Signing in…</b><button class="text-button" id="logout" type="button">Sign out</button></div></div>
+    </aside>
+    <main class="main-content">
+      <header class="page-heading"><div><p class="eyebrow">TARRANT ROOFING / SITE INTELLIGENCE</p><h1>Roof surveys</h1><p class="muted">Plans, field observations, and reports for every site.</p></div><button id="newProject" class="button primary" type="button"><span aria-hidden="true">＋</span> New project</button></header>
+      <section class="intro-banner"><div class="intro-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m5 23 19-16 19 16M11 19v21h26V19M18 40V27h12v13"/><path d="m31 10 3-3 3 3"/></svg></div><div><h2>Start with a plan. Capture what you see.</h2><p>Select a project or create one, add a roof or site plan, then open the field workspace.</p></div><div class="intro-steps" aria-label="Survey workflow"><span><b>01</b> PLAN</span><i></i><span><b>02</b> SURVEY</span><i></i><span><b>03</b> REPORT</span></div></section>
+      <div id="pageError" class="notice error" role="alert" hidden></div>
+      <div class="workspace-grid">
+        <section class="projects-panel" aria-labelledby="projectsTitle"><div class="section-heading"><h2 id="projectsTitle">Your projects <span id="projectCount" class="count">—</span></h2><button id="refreshProjects" class="text-button" type="button">Refresh</button></div><label class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="projectSearch" type="search" placeholder="Search project or address" aria-label="Search projects"></label><div id="projectList" class="project-list" aria-live="polite"><div class="empty-state">Loading your projects…</div></div></section>
+        <section id="projectDetail" class="detail-panel" aria-label="Selected project"><div class="empty-state welcome-empty"><div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m8 11 11-4 10 4 11-4v30l-11 4-10-4-11 4ZM19 7v30M29 11v30"/></svg></div><h2>Choose a project</h2><p>Manage its plans and pick up your next roof survey.</p></div></section>
+      </div>
+      <footer class="page-footer"><span>Tarrant Roofing · Roof Survey Portal</span><span>Original evidence. Clear findings.</span></footer>
+    </main>
+  </div>
+  <dialog id="projectDialog" class="portal-dialog"><form id="projectForm"><div class="dialog-heading"><div><p class="eyebrow">NEW SURVEY PROJECT</p><h2>Add a project</h2></div><button class="close-button" id="closeProjectDialog" type="button" aria-label="Close new project">×</button></div><p class="muted">Give the site a name your field team will recognize.</p><label class="field">Project name <input name="name" required maxlength="160" autocomplete="off" placeholder="e.g. Warehouse roof survey"></label><label class="field">Site address <span class="optional">Optional</span><input name="address" maxlength="300" autocomplete="street-address" placeholder="Street address, city"></label><div id="projectFormError" class="notice error" role="alert" hidden></div><div class="dialog-actions"><button class="button secondary" id="cancelProject" type="button">Cancel</button><button class="button primary" id="createProject" type="submit">Create project</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

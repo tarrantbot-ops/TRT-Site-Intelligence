@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#07111f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TRT Site">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; frame-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self'; manifest-src 'self';">
+  <title>Field Workspace · Tarrant Roof Surveys</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css?v=20261202-auth2">
+</head>
+<body>
+  <div id="app" class="app" data-testid="site-intelligence-app">
+    <header class="topbar">
+      <a class="icon-button back-button" href="/" aria-label="Back to Roof Survey Portal" title="Back to Roof Survey Portal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </a>
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path class="roof" d="M8 23 24 9l16 14v16H8Z"/><path class="seam" d="M16 39V25h16v14"/><path class="pin" d="M24 16a6 6 0 0 0-6 6c0 5 6 10 6 10s6-5 6-10a6 6 0 0 0-6-6Z"/><circle cx="24" cy="22" r="2.2"/></svg>
+      </div>
+      <div class="title-block">
+        <div class="eyebrow">TARRANT ROOFING</div>
+        <h1>Site Intelligence</h1>
+        <p id="headerContext">Spatial site walk</p>
+      </div>
+      <button id="openProjects" class="icon-button" type="button" aria-label="Change project" title="Change project">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V8l6-4 6 4v12M9 11h6M9 15h6"/></svg>
+      </button>
+      <div id="networkBadge" class="network-badge" role="status"><span></span><b>Checking</b></div>
+    </header>
+
+    <nav class="view-mode-switch" aria-label="Site Intelligence display mode">
+      <button id="smartphoneView" class="view-mode-button" type="button" data-view-mode="phone" data-testid="smartphone-view" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/></svg>
+        <span>Smartphone</span>
+      </button>
+      <button id="desktopView" class="view-mode-button" type="button" data-view-mode="desktop" data-testid="desktop-view" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+        <span>Desktop</span>
+      </button>
+    </nav>
+
+    <div id="readOnlyBanner" class="phase-banner" role="note">
+      <strong>Site walk</strong>
+      <span id="syncNotice">Checking project recording access…</span>
+      <button id="activateProject" type="button" hidden>ENABLE SITE WALKS</button>
+    </div>
+
+    <main id="projectScreen" class="screen project-screen" data-testid="project-screen">
+      <section class="welcome-card">
+        <div class="welcome-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M8 50 32 12l24 38Z"/><path d="M18 50 32 28l14 22Z"/><circle cx="32" cy="38" r="5"/></svg>
+        </div>
+        <p class="kicker">FIELD WORKFLOW</p>
+        <h2>Open a roof survey</h2>
+        <p>Choose a project to review its plan, record observations, and create an inspection report.</p>
+      </section>
+
+      <label class="search-box" for="projectSearch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <input id="projectSearch" type="search" autocomplete="off" placeholder="Search job, customer, address…" aria-label="Search survey projects">
+      </label>
+
+      <div class="section-heading">
+        <div><span>SURVEY PROJECTS</span><b id="projectCount">Loading…</b></div>
+        <button id="refreshProjects" class="text-button" type="button">Refresh</button>
+      </div>
+      <div id="projectList" class="project-list" aria-live="polite"></div>
+      <div id="projectEmpty" class="empty-state" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V8l6-4 6 4v12"/></svg>
+        <h3>No survey projects found</h3>
+        <p>Try a different search or return to the portal home to create a project.</p>
+      </div>
+      <div id="authError" class="error-state" hidden>
+        <h3>Roof Survey Portal sign-in required</h3>
+        <p>Site Intelligence is available, but project information stays protected until you sign in.</p>
+        <a class="primary-button" href="/login/?next=%2Fapp%2Fsite_intelligence%2F">Sign in</a>
+      </div>
+    </main>
+
+    <main id="walkScreen" class="screen walk-screen" hidden data-testid="walk-screen">
+      <div class="map-head">
+        <section class="map-toolbar" aria-label="Current site walk">
+          <button id="jobChip" class="job-chip" type="button">
+            <span class="job-dot"></span>
+            <span><b id="jobName">Survey project</b><small id="jobMeta">Choose a plan</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="map-toolbar-actions">
+            <button id="choosePlan" class="tool-button" type="button" data-testid="choose-plan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></svg>
+              <span>Plan</span>
+            </button>
+            <button id="centerMap" class="tool-button" type="button" title="Show current observation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+              <span>Locate</span>
+            </button>
+          </div>
+        </section>
+        <section id="planAuthority" class="plan-authority" aria-live="polite" hidden>
+          <span><b id="planAuthorityTitle">Plan approval required</b><small id="planAuthorityDetail">This plan is preview-only.</small></span>
+          <button id="approvePlan" type="button" hidden>APPROVE PLAN</button>
+        </section>
+      </div>
+
+      <section id="mapViewport" class="map-viewport" aria-label="Site plan and observation map">
+        <div id="planSurface" class="plan-surface no-plan" tabindex="0">
+          <div id="planPlaceholder" class="plan-placeholder">
+            <div class="grid-roof" aria-hidden="true">
+              <svg viewBox="0 0 320 210"><path d="M20 28h280v154H20Z"/><path d="M78 28v45h88V28M221 182v-42h79M20 123h69v59"/><circle cx="116" cy="103" r="18"/><path d="M108 103h16M116 95v16"/></svg>
+            </div>
+            <h2>Select the project plan</h2>
+            <p>Site Intelligence shows only the identified architectural roof or site-plan sheet.</p>
+            <button id="placeholderPlanButton" class="primary-button" type="button">Choose plan sheet</button>
+          </div>
+          <div id="planContent" class="plan-content" hidden>
+            <img id="planImage" class="plan-media" alt="Selected project site plan">
+            <div class="map-shade" aria-hidden="true"></div>
+            <svg id="trackLayer" class="track-layer" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="pinsLayer" class="pins-layer" aria-label="Placed observations"></div>
+          </div>
+          <div id="placementHint" class="placement-hint" hidden>Tap the plan to place <b></b></div>
+        </div>
+
+        <div id="mapNavigation" class="map-navigation" role="group" aria-label="Plan zoom controls" hidden>
+          <button id="zoomOut" class="map-nav-button" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+          <button id="fitMap" class="map-nav-button map-nav-level" type="button" aria-label="Fit plan to screen" title="Fit plan to screen">
+            <b id="zoomLevel">100%</b><small>FIT</small>
+          </button>
+          <button id="zoomIn" class="map-nav-button" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+        </div>
+
+        <div class="north-arrow" aria-label="Top of plan; north is not calibrated"><span>PLAN</span><svg viewBox="0 0 24 32"><path d="M12 2 3 27l9-5 9 5Z"/></svg></div>
+
+        <div id="gpsCard" class="gps-card" aria-live="polite">
+          <span class="pulse-dot"></span>
+          <div><b id="gpsState">GPS idle</b><small id="gpsDetail">Start Walk to begin</small></div>
+        </div>
+
+        <div id="unplacedRail" class="unplaced-rail" hidden>
+          <div><b id="unplacedCount">0 unplaced</b><small>GPS preserved · tap a finding, then tap the plan</small></div>
+          <div id="unplacedList" class="unplaced-list"></div>
+        </div>
+
+        <button id="observationStack" class="observation-stack" type="button" aria-label="Open observations">
+          <span id="observationCount">0</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+        </button>
+      </section>
+
+      <section class="walk-status" aria-live="polite">
+        <div class="status-item"><span id="walkStatusDot" class="status-dot"></span><b id="walkStatus">Ready</b></div>
+        <div class="status-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 9 7l4 8 3-5 4 7"/></svg><span id="trackCount">0 points</span></div>
+        <div class="status-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M5 21h14"/></svg><span id="pendingCount">0 local</span></div>
+      </section>
+
+      <section class="action-panel" aria-label="Field capture controls">
+        <button id="startWalk" class="start-walk" type="button" data-testid="start-walk">
+          <span class="start-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+          <span><small>READY ON THIS JOB</small><b>START WALK</b></span>
+        </button>
+        <div id="captureActions" class="capture-actions" hidden>
+          <button id="photoAction" class="capture-button photo" type="button" data-kind="photo">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4Z"/><circle cx="12" cy="13" r="4"/></svg></span><b>PHOTO</b>
+          </button>
+          <button id="videoAction" class="capture-button video" type="button" data-kind="video">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><b>VIDEO</b>
+          </button>
+          <button id="talkAction" class="capture-button talk" type="button" data-kind="audio" data-testid="talk-action">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span><b>TALK</b><small aria-live="polite"></small>
+          </button>
+          <button id="findingAction" class="capture-button finding" type="button" data-kind="finding">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>FINDING</b>
+          </button>
+        </div>
+        <button id="endWalk" class="end-walk" type="button" hidden data-testid="end-walk">END WALK</button>
+      </section>
+    </main>
+
+    <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+    <input id="videoInput" type="file" accept="video/*" capture="environment" hidden>
+    <input id="audioInput" type="file" accept="audio/*" capture hidden>
+
+    <dialog id="planDialog" class="sheet-dialog">
+      <form method="dialog" class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <header class="sheet-header">
+          <div><span>ARCHITECTURAL SITE DRAWINGS</span><h2>Choose plan sheet</h2></div>
+          <button class="close-button" value="cancel" aria-label="Close">×</button>
+        </header>
+        <p class="sheet-note">Choose the roof or site plan selected for this survey. Review its drawing and page before approving field placement.</p>
+        <div id="planList" class="plan-list"></div>
+        <div id="planEmpty" class="empty-state compact" hidden><h3>No architectural site drawing identified</h3><p>Upload a roof or site plan from the portal home and select its drawing type and page.</p></div>
+      </form>
+    </dialog>
+
+    <dialog id="observationDialog" class="sheet-dialog observation-dialog">
+      <form id="observationForm" method="dialog" class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <header class="sheet-header">
+          <div><span id="observationCode">LOCAL FINDING</span><h2 id="observationHeading">Field observation</h2></div>
+          <button class="close-button" value="cancel" aria-label="Close">×</button>
+        </header>
+        <div id="observationMedia" class="observation-media"></div>
+        <div id="attachEvidenceActions" class="attach-evidence-actions">
+          <span>Add evidence to this pin</span>
+          <div>
+            <button type="button" data-attach-kind="photo">PHOTO</button>
+            <button type="button" data-attach-kind="video">VIDEO</button>
+            <button type="button" data-attach-kind="audio">VOICE</button>
+          </div>
+        </div>
+        <div class="field-grid">
+          <label class="field wide"><span>Finding title</span><input id="findingTitle" maxlength="120" placeholder="Talk first or add a short title"></label>
+          <label class="field"><span>Category</span><select id="findingCategory"><option value="information">Information</option><option value="good">Good</option><option value="maintenance">Maintenance</option><option value="repair">Repair</option><option value="critical">Critical</option></select></label>
+          <label class="field"><span>Priority</span><select id="findingSeverity"><option value="info">Information</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select></label>
+          <label class="field wide"><span>Field note (optional)</span><textarea id="findingNote" rows="3" maxlength="1200" placeholder="Voice transcription and AI draft will appear here when server processing is enabled."></textarea></label>
+        </div>
+        <div id="evidenceFacts" class="evidence-facts"></div>
+        <div class="authority-note"><b>Evidence remains original.</b> These labels are local field notes—not an AI finding or verified report.</div>
+        <section id="findingAuthority" class="finding-authority" aria-live="polite" hidden>
+          <div class="authority-heading">
+            <span><b>SERVER AUTHORITY</b><small id="authorityState">Waiting for a server record</small></span>
+            <button id="refreshAuthority" type="button">REFRESH</button>
+          </div>
+          <div id="originalEvidenceCard" class="authority-card original">
+            <span>ORIGINAL EVIDENCE</span>
+            <b id="originalEvidenceSummary">No accepted server evidence yet</b>
+            <small>Captured media is immutable. Analysis never replaces it.</small>
+          </div>
+          <div id="aiDraftCard" class="authority-card ai" hidden>
+            <span>AI DRAFT — NOT VERIFIED</span>
+            <b id="aiDraftTitle">No draft</b>
+            <p id="aiDraftSummary"></p>
+            <small id="aiDraftMeta"></small>
+          </div>
+          <div id="verifiedFindingCard" class="authority-card verified" hidden>
+            <span>HUMAN-VERIFIED FINDING</span>
+            <b id="verifiedFindingTitle"></b>
+            <p id="verifiedFindingSummary"></p>
+            <small id="verifiedFindingMeta"></small>
+          </div>
+          <label id="verificationReasonField" class="field wide" hidden><span>Review reason / correction note</span><textarea id="verificationReason" rows="2" maxlength="4000" placeholder="Required for reject; explain material corrections."></textarea></label>
+          <div id="aiActions" class="authority-actions" hidden>
+            <button id="queueAiDraft" class="secondary-button" type="button">CREATE AI DRAFT</button>
+            <button id="acceptAiDraft" class="primary-button" type="button" hidden>ACCEPT DRAFT</button>
+            <button id="correctAiDraft" class="secondary-button" type="button" hidden>VERIFY EDITS</button>
+            <button id="rejectAiDraft" class="danger-button" type="button" hidden>REJECT</button>
+          </div>
+        </section>
+        <section id="lifecyclePanel" class="lifecycle-panel" aria-live="polite" hidden>
+          <div class="authority-heading">
+            <span><b>SAME-PIN LIFECYCLE</b><small id="lifecycleState">Observed</small></span>
+          </div>
+          <div id="lifecycleTimeline" class="lifecycle-timeline"></div>
+          <div id="workOrderFields" class="field-grid" hidden>
+            <label class="field"><span>Work order reference</span><input id="workOrderReference" maxlength="300" placeholder="WO-1234"></label>
+            <label class="field"><span>Assigned crew / person</span><input id="repairAssignee" maxlength="300" placeholder="TRT Service Crew"></label>
+            <label class="field wide"><span>Work order note</span><textarea id="workOrderNote" rows="2" maxlength="4000" placeholder="Scope stays attached to this original pin."></textarea></label>
+            <button id="linkWorkOrder" class="primary-button wide-action" type="button">LINK WORK ORDER</button>
+          </div>
+          <div id="repairEvidenceFields" class="repair-evidence-fields" hidden>
+            <div id="repairEvidenceChoices" class="repair-evidence-choices" aria-label="Choose evidence for this repair phase"></div>
+            <label class="field"><span>Evidence phase</span><select id="repairEvidencePhase"><option value="before">Before</option><option value="during">During</option><option value="after">After</option><option value="qa">QA</option></select></label>
+            <label class="field"><span>Evidence note</span><input id="repairEvidenceNote" maxlength="4000" placeholder="Optional phase note"></label>
+            <button id="linkRepairEvidence" class="secondary-button" type="button">LINK SELECTED EVIDENCE</button>
+          </div>
+          <label id="lifecycleReasonField" class="field wide" hidden><span>Lifecycle reason / disposition</span><textarea id="lifecycleReason" rows="2" maxlength="4000" placeholder="Required for reopen and no-repair close; recommended for every transition."></textarea></label>
+          <div id="lifecycleActions" class="lifecycle-actions" hidden>
+            <button type="button" data-lifecycle-event="repair_started">START REPAIR</button>
+            <button type="button" data-lifecycle-event="repair_completed">COMPLETE REPAIR</button>
+            <button type="button" data-lifecycle-event="qa_passed">QA PASS</button>
+            <button type="button" data-lifecycle-event="qa_failed">QA FAIL</button>
+            <button type="button" data-lifecycle-event="closed">CLOSE FINDING</button>
+            <button type="button" data-lifecycle-event="reopened">REOPEN</button>
+          </div>
+        </section>
+        <div class="sheet-actions">
+          <button id="placeObservation" class="secondary-button" type="button">PLACE / MOVE PIN</button>
+          <button id="saveObservation" class="primary-button" value="default" type="submit">SAVE LOCAL DRAFT</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="listDialog" class="sheet-dialog observation-dialog">
+      <form method="dialog" class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <header class="sheet-header">
+          <div><span>ORIGINAL PIN LIFECYCLE</span><h2>Observations</h2></div>
+          <button class="close-button" value="cancel" aria-label="Close">×</button>
+        </header>
+        <div id="observationList" class="observation-list"></div>
+        <section id="reportPanel" class="report-panel" aria-live="polite" hidden>
+          <div><span>FROZEN PROJECT RECORD</span><b id="reportState">Report not started</b><small id="reportDetail">Only named human-verified findings are eligible.</small></div>
+          <select id="reportWalkChoice" aria-label="Choose the inspection walk for this report"></select>
+          <select id="reportType" aria-label="Site Intelligence report type"><option value="site_inspection">Site inspection</option><option value="site_assessment">Site assessment</option><option value="repair_closeout">Repair closeout</option></select>
+          <button id="publishReport" class="primary-button" type="button">PUBLISH PDF</button>
+          <a id="openReport" class="primary-button" href="#" target="_blank" rel="noopener" hidden>OPEN PDF</a>
+          <button id="newReport" class="secondary-button" type="button" hidden>NEW VERSION / TYPE</button>
+        </section>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="loading" class="loading-overlay" hidden><span></span><b>Loading project…</b></div>
+  </div>
+  <script src="./vault.js?v=20261202-auth2" defer></script>
+  <script src="./app.js?v=20261202-auth2" defer></script>
+</body>
+</html>

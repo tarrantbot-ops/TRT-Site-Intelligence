@@ -1,0 +1,22 @@
+# Example only. Edit every installation-specific path before installing.
+# Provision PostgreSQL/PostGIS, S3, scanner, TLS proxy, accounts, and private data
+# separately. This file never starts or modifies the original TRT services.
+[Unit]
+Description=Site Intelligence roof survey portal
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/site-intelligence
+EnvironmentFile=/etc/site-intelligence/environment
+ExecStart=/srv/site-intelligence/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8890 --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

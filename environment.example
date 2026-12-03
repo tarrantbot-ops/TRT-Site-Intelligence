@@ -1,0 +1,48 @@
+# Copy to a private .env for local development; never commit .env.
+# Load with tools/run.py. The production unit uses its own EnvironmentFile.
+SITE_PORTAL_DATA_ROOT=./.local-data
+SITE_PORTAL_SECURE_COOKIE=0
+
+# Safe source-only default: accounts/project catalog work, capture does not.
+# /healthz deliberately returns 503 until the full field runtime is configured.
+TRT_SITE_INTELLIGENCE_ENABLED=0
+TRT_SITE_INTELLIGENCE_TEST_MODE=0
+
+# No ambient Codex/OpenClaw credential discovery. Explicit opt-in is required.
+OPENAI_USE_CODEX_OAUTH=0
+OPENAI_USE_OPENCLAW_OAUTH=0
+
+# Full deployment: use a new private data directory, external PostgreSQL/PostGIS,
+# a private versioned S3-compatible bucket, and ClamAV. Provision these privately.
+# Uncomment and fill the settings below only after those services are ready.
+# TRT_SITE_INTELLIGENCE_ENABLED=1
+# TRT_SITE_INTELLIGENCE_DATABASE_URL_FILE=/absolute/private/database.url
+# TRT_SITE_INTELLIGENCE_S3_ENDPOINT=https://object-storage.example.internal
+# TRT_SITE_INTELLIGENCE_S3_BUCKET=site-intelligence
+# TRT_SITE_INTELLIGENCE_S3_ACCESS_KEY_ID_FILE=/absolute/private/s3.access
+# TRT_SITE_INTELLIGENCE_S3_SECRET_ACCESS_KEY_FILE=/absolute/private/s3.secret
+# TRT_SITE_INTELLIGENCE_S3_VERIFY_TLS=true
+# TRT_SITE_INTELLIGENCE_STAGING_ROOT=/absolute/private/staging
+# TRT_SITE_INTELLIGENCE_PILOT_PROJECT_IDS=project-id-authorized-for-this-installation
+# TRT_SITE_INTELLIGENCE_OBJECT_POLICY_ID=your-reviewed-object-storage-policy
+# TRT_SITE_INTELLIGENCE_RETENTION_POLICY_ID=your-reviewed-retention-policy
+# TRT_SITE_INTELLIGENCE_AI_POLICY_ID=your-reviewed-ai-policy
+# TRT_SITE_INTELLIGENCE_FIELD_POLICY_ID=your-reviewed-field-access-policy
+# TRT_SITE_INTELLIGENCE_NOTIFICATION_POLICY_ID=your-reviewed-notification-policy
+# TRT_SITE_INTELLIGENCE_MEDIA_ENABLED=1
+# TRT_SITE_INTELLIGENCE_REPORTS_ENABLED=1
+# Required by current factory for field readiness; this does not send AI requests.
+# TRT_SITE_INTELLIGENCE_AI_ENABLED=1
+# Scanner command must use absolute executable/script paths; see OPERATIONS.md.
+# TRT_SITE_INTELLIGENCE_MALWARE_SCANNER_COMMAND=/absolute/venv/bin/python /absolute/repo/ops/scan_media.py
+
+# AI is lazy. Credentials are needed only for an explicitly requested AI job.
+# OPENAI_API_KEY=provide-in-private-environment-only
+# OPENAI_ACCESS_TOKEN=provide-your-authorized-reasoning-token-privately
+# Or explicitly opt into an independently supplied credential file:
+# OPENAI_USE_CODEX_OAUTH=1
+# OPENAI_CODEX_AUTH_JSON=/absolute/private/provider_auth.json
+
+# Account/project imports are optional, private, and never included in Git.
+# SITE_PORTAL_IMPORT_USERS_JSON=/absolute/private/import_users.json
+# SITE_PORTAL_IMPORT_PROJECTS_JSON=/absolute/private/import_projects.json

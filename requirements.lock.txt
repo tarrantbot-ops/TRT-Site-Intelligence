@@ -1,0 +1,12 @@
+fastapi==0.136.1
+uvicorn==0.46.0
+pydantic==2.13.3
+psycopg[binary]==3.3.4
+psycopg-pool==3.3.1
+boto3==1.43.72
+pymupdf==2.0
+Pillow==13.0.0
+reportlab==4.4.10
+httpx==0.28.1
+python-multipart==0.0.32
+cryptography==46.0.7
